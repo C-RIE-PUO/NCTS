@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Carian Sijil & Anugerah NCTS 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .tab-btn.active { background-color: #1e40af; color: #ffffff; border-color: #1e40af; box-shadow: 0 4px 6px -1px rgba(30, 64, 175, 0.2); }
+        .tab-btn { transition: all 0.2s ease-in-out; }
+        .custom-scrollbar::-webkit-scrollbar { height: 8px; width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-purple-600 via-violet-500 to-purple-500 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400 flex items-center justify-center text-blue-950 font-bold text-2xl shadow-inner">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-bold tracking-tight text-white">PORTAL CARIAN SIJIL NCTS 2026</h1>
+                        <p class="text-xs md:text-sm text-purple-100">National Conference & Symposium - Semakan Peserta, Pembentang, AJK & Anugerah</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2 text-xs bg-white/10 px-3 py-1.5 rounded-full border border-white/15 w-fit">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-purple-100">Pangkalan Data Aktif</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Banner Info -->
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl shadow-sm flex items-start space-x-3">
+            <i class="fa-solid fa-circle-info text-blue-600 text-lg mt-0.5"></i>
+            <div class="text-sm text-blue-900">
+                <p class="font-semibold">Panduan Penggunaan:</p>
+                <p class="text-blue-800 mt-0.5">Pilih kategori tab di bawah, kemudian gunakan kotak carian untuk menapis sijil mengikut <strong>Nama, Paper ID, No. Rujukan, mahupun Politeknik</strong>. Klik butang <span class="bg-amber-100 text-amber-800 font-medium px-1.5 py-0.5 rounded text-xs"><i class="fa-regular fa-eye inline"></i> Preview</span> untuk melihat sijil atau <span class="bg-emerald-100 text-emerald-800 font-medium px-1.5 py-0.5 rounded text-xs"><i class="fa-solid fa-download inline"></i> Download</span> untuk memuat turun secara terus.</p>
+            </div>
+        </div>
+
+        <!-- 6 Tab Navigation -->
+        <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap gap-2 justify-center md:justify-start">
+            <button onclick="switchTab('PARTICIPANT CERT')" id="tab-PARTICIPANT CERT" class="tab-btn active flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100 border border-transparent">
+                <i class="fa-solid fa-user-check"></i>
+                <span>PARTICIPANT CERT</span>
+            </button>
+            <button onclick="switchTab('PRESENTATION CERT')" id="tab-PRESENTATION CERT" class="tab-btn flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100 border border-transparent">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>PRESENTATION CERT</span>
+            </button>
+            <button onclick="switchTab('REVIEWER CERT')" id="tab-REVIEWER CERT" class="tab-btn flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100 border border-transparent">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>REVIEWER CERT</span>
+            </button>
+            <button onclick="switchTab('COMMITTEE CERT')" id="tab-COMMITTEE CERT" class="tab-btn flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100 border border-transparent">
+                <i class="fa-solid fa-users-gear"></i>
+                <span>COMMITTEE CERT</span>
+            </button>
+            <button onclick="switchTab('PANEL & MODERATOR')" id="tab-PANEL & MODERATOR" class="tab-btn flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100 border border-transparent">
+                <i class="fa-solid fa-microphone-lines text-purple-600"></i>
+                <span>PANEL & MODERATOR</span>
+            </button>
+            <button onclick="switchTab('AWARD CERT')" id="tab-AWARD CERT" class="tab-btn flex items-center space-x-2 px-4 py-2.5 rounded-xl font-medium text-sm text-slate-600 hover:bg-slate-100 border border-transparent">
+                <i class="fa-solid fa-trophy text-amber-500"></i>
+                <span>AWARD CERT</span>
+            </button>
+        </div>
+
+        <!-- Search Bar & Statistics -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="relative w-full md:w-96">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Cari Nama, Paper ID, No Rujukan, Politeknik..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition shadow-inner">
+            </div>
+            
+            <div class="flex items-center space-x-4 w-full md:w-auto justify-end">
+                <div class="text-sm font-medium text-slate-500 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+                    Jumlah Rekod: <span id="recordCount" class="font-bold text-blue-700">0</span>
+                </div>
+                <button onclick="fetchDataForCurrentTab(true)" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-sm">
+                    <i class="fa-solid fa-rotate-right" id="refreshIcon"></i>
+                    <span>Muat Semula</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Ralat Mesra Pengguna -->
+        <div id="errorMessage" class="hidden bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl text-red-800 text-sm flex items-center justify-between shadow-sm animate-fade-in">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-triangle-exclamation text-red-600 text-lg"></i>
+                <span id="errorText">Gagal mengambil data daripada pangkalan data.</span>
+            </div>
+            <button onclick="document.getElementById('errorMessage').classList.add('hidden')" class="text-red-600 hover:text-red-900 font-bold px-2">&times;</button>
+        </div>
+
+        <!-- Table Display -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden relative min-h-[300px]">
+            
+            <!-- Loading Spinner -->
+            <div id="loadingOverlay" class="absolute inset-0 bg-white/80 backdrop-blur-sm z-30 flex flex-col items-center justify-center py-20 hidden">
+                <div class="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+                <p class="mt-3 text-sm font-semibold text-slate-600 animate-pulse">Sedang mengambil data daripada Google Sheets...</p>
+            </div>
+
+            <!-- Jadual -->
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse min-w-[800px]">
+                    <thead>
+                        <tr id="tableHeader" class="bg-slate-900 text-white text-xs uppercase tracking-wider font-semibold">
+                            <!-- Header dijana menggunakan JavaScript -->
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-200 text-sm text-slate-700 animate-fade-in">
+                        <!-- Rekod dimasukkan menggunakan JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paparan Tiada Data -->
+            <div id="emptyState" class="hidden flex-col items-center justify-center py-16 px-4 text-center animate-fade-in">
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 text-2xl mb-3 shadow-inner">
+                    <i class="fa-regular fa-folder-open"></i>
+                </div>
+                <h3 class="font-semibold text-slate-700 text-base">Tiada Rekod Dijumpai</h3>
+                <p class="text-slate-500 text-sm mt-1 max-w-md">Tiada sijil yang sepadan dengan kata kunci carian anda. Sila semak semula ejaan anda.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal Preview Sijil -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+        <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-100 flex flex-col h-[85vh]">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+                <div class="flex items-center space-x-2 truncate pr-4">
+                    <i class="fa-solid fa-file-pdf text-amber-400"></i>
+                    <h3 id="modalTitle" class="font-semibold text-base truncate">Pratonton Sijil</h3>
+                </div>
+                <div class="flex items-center space-x-2 shrink-0">
+                    <a id="modalDownloadBtn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center space-x-1.5 shadow-sm">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Muat Turun</span>
+                    </a>
+                    <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-grow bg-slate-100 relative flex items-center justify-center">
+                <div id="modalLoading" class="absolute flex flex-col items-center">
+                    <i class="fa-solid fa-spinner fa-spin text-3xl text-blue-600 mb-2"></i>
+                    <span class="text-xs text-slate-500 font-medium">Memuatkan dokumen sijil...</span>
+                </div>
+                <iframe id="certIframe" src="" class="w-full h-full border-0 relative z-10" onload="document.getElementById('modalLoading').style.display='none'"></iframe>
+            </div>
+            <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <span>*Jika paparan tidak muncul disebabkan tetapan sekuriti pelayar, klik butang muat turun di atas.</span>
+                <a id="modalOpenNewBtn" href="#" target="_blank" class="text-blue-600 font-semibold hover:underline flex items-center space-x-1 shrink-0">
+                    <span>Buka di Tab Baru</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-semibold">Sistem Carian Sijil NCTS &copy; 2026</p>
+            <p class="mt-1">Diberdayakan oleh integrasi Google Apps Script & Google Sheets.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logik Sistem -->
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxJ08YciMQyT_0KOHf0-kHXeUU7zD4PNxJBoBxhRd4H-VAkv4a4B5sn0vxoFgmXkolP/exec";
+		
+        let currentTab = 'PARTICIPANT CERT';
+        let allData = [];
+        let filteredData = [];
+        let isLoading = false;
+
+        window.onload = function() {
+            renderHeaders();
+            fetchDataForCurrentTab();
+        };
+
+        function switchTab(tabName) {
+            if (currentTab === tabName || isLoading) return;
+            currentTab = tabName;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('tab-' + tabName);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            document.getElementById('searchInput').value = '';
+            document.getElementById('errorMessage').classList.add('hidden');
+            renderHeaders();
+            fetchDataForCurrentTab();
+        }
+
+        function renderHeaders() {
+            const headerRow = document.getElementById('tableHeader');
+            let cols = [];
+
+            // PENAMBAHBAIKAN: Ditambah lajur 'Attendance' pada PARTICIPANT & PRESENTATION
+            if (currentTab === 'PARTICIPANT CERT' || currentTab === 'PRESENTATION CERT') {
+                cols = ['No.', 'Paper ID', 'Student Name', 'Reference No.', 'Politeknik / Institusi', 'Attendance', 'Tindakan (Sijil)'];
+            } else if (currentTab === 'REVIEWER CERT' || currentTab === 'REVIEWER' || currentTab === 'COMMITTEE CERT') {
+                cols = ['No.', 'AJK Name', 'Task / Peranan', 'Reference No.', 'Politeknik / Institusi', 'Tindakan (Sijil)'];
+            } else if (currentTab === 'AWARD CERT') {
+                cols = ['No.', 'Paper ID', 'Student Name', 'Reference No.', 'Politeknik / Institusi', 'Award Title', 'Tindakan (Sijil)'];
+            } else if (currentTab === 'PANEL & MODERATOR') {
+                cols = ['No.', 'AJK Name', 'Task / Peranan', 'Reference No.', 'Tindakan (Sijil)'];
+            }
+
+            headerRow.innerHTML = cols.map((col, idx) => {
+                const align = idx === cols.length - 1 ? 'text-center' : 'text-left';
+                const width = idx === 0 ? 'w-16' : '';
+                return `<th class="py-3.5 px-4 ${align} ${width}">${col}</th>`;
+            }).join('');
+        }
+
+        function fetchDataForCurrentTab(forceRefresh = false) {
+            setLoading(true);
+            document.getElementById('errorMessage').classList.add('hidden');
+            
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(onDataReceived)
+                    .withFailureHandler(onDataError)
+                    .getCertData(currentTab);
+            } 
+            else if (WEB_APP_URL && WEB_APP_URL !== "") {
+                const urlWithParam = `${WEB_APP_URL}?tab=${encodeURIComponent(currentTab)}`;
+                
+                fetch(urlWithParam, {
+                    method: 'GET',
+                    redirect: 'follow'
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Ralat Pelayan HTTP: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    onDataReceived(data);
+                })
+                .catch(error => {
+                    let ralatMesej = "Gagal berhubung dengan pangkalan data. ";
+                    if (error.message.includes("Failed to fetch") || error.message.includes("NetworkError")) {
+                        ralatMesej += "Sila pastikan Web App telah di-deploy dengan tetapan akses 'Anyone' (Sesiapa sahaja).";
+                    } else {
+                        ralatMesej += error.message;
+                    }
+                    onDataError(ralatMesej);
+                });
+            } else {
+                setLoading(false);
+                showError("Pautan Web App tidak dijumpai dan persekitaran Google Apps Script tiada.");
+            }
+        }
+
+        function onDataReceived(response) {
+            setLoading(false);
+            if (response && response.error) {
+                showError('Ralat pangkalan data: ' + response.error);
+                allData = [];
+            } else {
+                allData = (response && response.data) || [];
+            }
+            filteredData = [...allData];
+            renderTable();
+        }
+
+        function onDataError(error) {
+            setLoading(false);
+            showError('Ralat sambungan: ' + error);
+            allData = [];
+            filteredData = [];
+            renderTable();
+        }
+
+        function showError(msg) {
+            const errDiv = document.getElementById('errorMessage');
+            document.getElementById('errorText').innerText = msg;
+            errDiv.classList.remove('hidden');
+        }
+
+        function setLoading(state) {
+            isLoading = state;
+            const overlay = document.getElementById('loadingOverlay');
+            const refreshIcon = document.getElementById('refreshIcon');
+            if (state) {
+                overlay.classList.remove('hidden');
+                if (refreshIcon) refreshIcon.classList.add('fa-spin');
+            } else {
+                overlay.classList.add('hidden');
+                if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+            }
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!query) {
+                filteredData = [...allData];
+            } else {
+                filteredData = allData.filter(item => {
+                    const name = (item.name || '').toLowerCase();
+                    const paperId = (item.paperId || '').toLowerCase();
+                    const refNo = (item.refNo || '').toLowerCase();
+                    const poli = (item.politeknik || '').toLowerCase();
+                    const task = (item.task || '').toLowerCase();
+                    const award = (item.awardTitle || '').toLowerCase();
+                    const attendance = (item.attendance || '').toLowerCase();
+                    return name.includes(query) || paperId.includes(query) || refNo.includes(query) || poli.includes(query) || task.includes(query) || award.includes(query) || attendance.includes(query);
+                });
+            }
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            const countBadge = document.getElementById('recordCount');
+
+            countBadge.innerText = filteredData.length;
+
+            if (filteredData.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+
+            let rowsHtml = '';
+
+            filteredData.forEach((item, index) => {
+                const no = item.no || (index + 1);
+                const refNo = item.refNo || '-';
+                const poli = item.politeknik || '-';
+                const certUrl = item.certLink || '';
+                
+                const previewUrl = getDrivePreviewUrl(certUrl);
+                const downloadUrl = getDriveDownloadUrl(certUrl);
+                
+                const isLinkValid = certUrl && certUrl.trim() !== '';
+                const btnStyle = isLinkValid ? 'transition transform active:scale-95 cursor-pointer' : 'opacity-50 cursor-not-allowed';
+
+                const actionButtons = `
+                    <div class="flex items-center justify-center space-x-2">
+                        <button onclick="openPreview('${encodeURIComponent(previewUrl)}', '${encodeURIComponent(downloadUrl)}', '${encodeURIComponent(item.name || item.paperId || 'Sijil')}')" 
+                            class="inline-flex items-center space-x-1.5 bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow-sm ${btnStyle}" ${!isLinkValid ? 'disabled' : ''}>
+                            <i class="fa-regular fa-eye"></i>
+                            <span>Preview</span>
+                        </button>
+                        <a href="${isLinkValid ? downloadUrl : '#'}" target="_blank"
+                            class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-semibold shadow-sm ${btnStyle}" ${!isLinkValid ? 'onclick="return false;"' : ''}>
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download</span>
+                        </a>
+                    </div>
+                `;
+
+                // PENAMBAHBAIKAN: Memasukkan paparan sel jadual untuk Attendance
+                if (currentTab === 'PARTICIPANT CERT' || currentTab === 'PRESENTATION CERT') {
+                    const attendanceVal = item.attendance || '-';
+                    let badgeStyle = "bg-slate-100 text-slate-700 border-slate-200";
+                    if (attendanceVal.toLowerCase().includes("hadir") || attendanceVal.toLowerCase().includes("yes") || attendanceVal.toLowerCase().includes("present")) {
+                        badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200";
+                    } else if (attendanceVal.toLowerCase().includes("tidak") || attendanceVal.toLowerCase().includes("no") || attendanceVal.toLowerCase().includes("absent")) {
+                        badgeStyle = "bg-red-50 text-red-700 border-red-200";
+                    }
+                    const attendanceHtml = `<span class="px-2.5 py-1 rounded-md border text-xs font-semibold inline-block ${badgeStyle}">${attendanceVal}</span>`;
+
+                    rowsHtml += `
+                        <tr class="hover:bg-blue-50/50 transition">
+                            <td class="py-3 px-4 font-semibold text-slate-500">${no}</td>
+                            <td class="py-3 px-4 font-mono font-bold text-blue-700">${item.paperId || '-'}</td>
+                            <td class="py-3 px-4 font-semibold text-slate-800">${item.name || '-'}</td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-600">${refNo}</td>
+                            <td class="py-3 px-4 text-slate-600">${poli}</td>
+                            <td class="py-3 px-4">${attendanceHtml}</td>
+                            <td class="py-3 px-4">${actionButtons}</td>
+                        </tr>
+                    `;
+                } else if (currentTab === 'REVIEWER CERT' || currentTab === 'REVIEWER' || currentTab === 'COMMITTEE CERT') {
+                    rowsHtml += `
+                        <tr class="hover:bg-blue-50/50 transition">
+                            <td class="py-3 px-4 font-semibold text-slate-500">${no}</td>
+                            <td class="py-3 px-4 font-semibold text-slate-800">${item.name || '-'}</td>
+                            <td class="py-3 px-4 font-medium text-indigo-700"><span class="bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100 text-xs">${item.task || '-'}</span></td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-600">${refNo}</td>
+                            <td class="py-3 px-4 text-slate-600">${poli}</td>
+                            <td class="py-3 px-4">${actionButtons}</td>
+                        </tr>
+                    `;
+                } else if (currentTab === 'AWARD CERT') {
+                    rowsHtml += `
+                        <tr class="hover:bg-amber-50/30 transition">
+                            <td class="py-3 px-4 font-semibold text-slate-500">${no}</td>
+                            <td class="py-3 px-4 font-mono font-bold text-blue-700">${item.paperId || '-'}</td>
+                            <td class="py-3 px-4 font-semibold text-slate-800">${item.name || '-'}</td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-600">${refNo}</td>
+                            <td class="py-3 px-4 text-slate-600">${poli}</td>
+                            <td class="py-3 px-4 font-bold text-amber-600"><span class="bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200 text-xs flex items-center space-x-1.5 w-fit"><i class="fa-solid fa-trophy"></i><span>${item.awardTitle || '-'}</span></span></td>
+                            <td class="py-3 px-4">${actionButtons}</td>
+                        </tr>
+                    `;
+                } else if (currentTab === 'PANEL & MODERATOR') {
+                    rowsHtml += `
+                        <tr class="hover:bg-purple-50/50 transition">
+                            <td class="py-3 px-4 font-semibold text-slate-500">${no}</td>
+                            <td class="py-3 px-4 font-semibold text-slate-800">${item.name || '-'}</td>
+                            <td class="py-3 px-4 font-medium text-purple-700"><span class="bg-purple-50 px-2.5 py-1 rounded-md border border-purple-100 text-xs">${item.task || '-'}</span></td>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-600">${refNo}</td>
+                            <td class="py-3 px-4">${actionButtons}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            tbody.innerHTML = rowsHtml;
+        }
+
+        function getDrivePreviewUrl(url) {
+            if (!url) return '#';
+            const match = url.match(/(?:file\/d\/|id=|open\?id=)([\w-]+)/);
+            if (match && match[1]) {
+                return `https://drive.google.com/file/d/${match[1]}/preview`;
+            }
+            return url;
+        }
+
+        function getDriveDownloadUrl(url) {
+            if (!url) return '#';
+            const match = url.match(/(?:file\/d\/|id=|open\?id=)([\w-]+)/);
+            if (match && match[1]) {
+                return `https://drive.google.com/file/d/${match[1]}/view?usp=drivesdk`;
+            }
+            return url;
+        }
+
+        function openPreview(encodedPreviewUrl, encodedDownloadUrl, encodedTitle) {
+            const previewUrl = decodeURIComponent(encodedPreviewUrl);
+            const downloadUrl = decodeURIComponent(encodedDownloadUrl);
+            const title = decodeURIComponent(encodedTitle);
+
+            if (previewUrl === '#' || !previewUrl) {
+                showError('Pautan sijil tidak sah atau tidak disediakan.');
+                return;
+            }
+
+            document.getElementById('modalTitle').innerText = 'Pratonton: ' + title;
+            document.getElementById('modalDownloadBtn').href = downloadUrl;
+            document.getElementById('modalOpenNewBtn').href = previewUrl;
+            
+            document.getElementById('modalLoading').style.display = 'flex';
+            document.getElementById('certIframe').src = previewUrl;
+            
+            document.getElementById('previewModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('previewModal').classList.add('hidden');
+            document.getElementById('certIframe').src = '';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('previewModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
